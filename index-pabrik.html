@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Produk Mas Fahmi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
+
+<style>
+*{box-sizing:border-box}
+body{
+  font-family:'Segoe UI',Arial,sans-serif;
+  margin:0;
+  background:linear-gradient(135deg,#0f172a,#1e3a8a);
+  min-height:100vh;
+}
+.container{
+  max-width:520px;
+  margin:auto;
+  padding:10px;
+}
+.card{
+  background:white;
+  border-radius:16px;
+  padding:15px;
+  padding-bottom:100px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+.tabs{
+  display:flex;
+  background:#1e3a8a;
+  border-radius:12px 12px 0 0;
+  overflow:hidden;
+  margin-bottom:10px;
+}
+.tab-btn{
+  flex:1;
+  padding:12px;
+  border:none;
+  background:transparent;
+  color:white;
+  font-weight:700;
+}
+.tab-btn.active{background:#3b82f6}
+h2{
+  text-align:center;
+  color:#1e3a8a;
+  margin:10px 0 14px;
+}
+h3{
+  color:#1e3a8a;
+  margin:18px 0 8px;
+  border-top:1px solid #e5e7eb;
+  padding-top:14px;
+}
+label{
+  font-weight:700;
+  font-size:13px;
+  margin-top:8px;
+  display:block;
+}
+select,input[type="number"],input[type="date"],textarea,input[type="text"]{
+  width:100%;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid #cbd5f5;
+  margin-bottom:10px;
+  font-weight:600;
+  font-size:15px;
+}
+input[type="number"]{
+  text-align:center;
+  font-size:16px;
+}
+textarea{
+  resize:none;
+  min-height:70px;
+}
+.row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #eee;
+  padding:8px 0;
+  gap:8px;
+}
+.row input[type="number"]{width:82px;margin-bottom:0}
+.drag-handle{
+  font-size:20px;
+  cursor:grab;
+  color:#64748b;
+  padding:4px;
+}
+.item-name{
+  flex:1;
+  font-weight:700;
+}
+button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:#1e3a8a;
+  color:white;
+  font-weight:700;
+  margin-top:10px;
+  font-size:15px;
+}
+button.green{background:#16a34a}
+button.red{background:#dc2626}
+button.gray{background:#475569}
+button.small-btn{background:#16a34a}
+img{
+  width:100%;
+  border-radius:10px;
+  margin-top:8px;
+}
+.jenis-box{
+  display:flex;
+  gap:8px;
+  margin:8px 0 12px;
+}
+.jenis-box button{
+  margin-top:8px;
+  background:#e5e7eb;
+  color:#1e293b;
+}
+.jenis-box button.active{
+  background:#1e3a8a;
+  color:white;
+}
+.crop-area{
+  display:none;
+  margin-top:10px;
+}
+.crop-area img{
+  max-height:350px;
+  object-fit:contain;
+}
+.info{
+  font-size:12px;
+  color:#64748b;
+  margin:4px 0 8px;
+  line-height:1.4;
+}
+.badge{
+  display:inline-block;
+  background:#dbeafe;
+  color:#1e3a8a;
+  border-radius:999px;
+  padding:5px 9px;
+  font-size:12px;
+  font-weight:800;
+  margin-bottom:8px;
+}
+.wa-item{
+  background:#f1f5f9;
+  border-radius:12px;
+  padding:10px;
+  margin-top:8px;
+}
+.wa-item-row{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+.wa-item-row b{flex:1}
+.wa-item-row input{width:82px;margin-bottom:0}
+.setting-row{
+  display:flex;
+  gap:8px;
+  margin-top:8px;
+}
+.setting-row input{flex:1;margin-bottom:0}
+.master-produk-row{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  padding:10px 0;
+  border-bottom:1px solid #e2e8f0;
+}
+.master-produk-fields{
+  display:grid;
+  grid-template-columns:1fr 110px;
+  gap:7px;
+}
+.master-produk-fields input{min-width:0;margin:0}
+.master-produk-actions{
+  display:flex;
+  gap:7px;
+}
+.master-produk-actions button{
+  flex:1;
+  margin:0;
+  padding:9px;
+  font-size:13px;
+}
+.master-produk-actions .hapus-master{background:#dc2626}
+.setting-row button{
+  width:45px;
+  margin-top:8px;
+  padding:10px;
+}
+.preview{
+  background:#020617;
+  color:white;
+  padding:12px;
+  border-radius:12px;
+  margin-top:12px;
+  white-space:pre-wrap;
+  line-height:1.6;
+  font-size:14px;
+}
+.kategori-box{
+  background:#f8fafc;
+  border:1px solid #e2e8f0;
+  border-radius:14px;
+  padding:10px;
+  margin:10px 0 12px;
+}
+.kategori-title{
+  font-weight:800;
+  color:#1e3a8a;
+  margin-bottom:6px;
+}
+.kategori-box .row:last-child{border-bottom:none}
+hr{border:none;border-top:1px solid #e5e7eb;margin:18px 0}
+
+.action-bar{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:10px;border-top:1px solid #ddd;z-index:9999;max-width:520px;margin:auto}
+
+</style>
+</head>
+
+<body>
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('input',event)">Input</button>
+  </div>
+
+  <div class="card">
+    <div id="inputTab">
+      <h2>Produk Mas Fahmi</h2>
+
+      <details style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:10px;margin:10px 0 14px">
+        <summary style="font-weight:800;color:#1e3a8a;cursor:pointer">⚙️ Master Produk Mas Fahmi</summary>
+        <div class="info">Master ini tersimpan terpisah di Firebase: items_pabrik. Tidak mengubah master jajanan lama.</div>
+        <label>Nama Produk</label>
+        <input type="text" id="namaMasterPabrik" placeholder="Contoh: Nabati Wafer  wa...">
+        <label>Harga Jual (Rp)</label>
+        <input type="number" id="hargaMasterPabrik" min="0" placeholder="Contoh: 2000">
+        <button type="button" class="green" onclick="tambahMasterPabrik()">＋ Tambahkan Produk</button>
+        <hr>
+        <label>Daftar Master Produk</label>
+        <div class="info">Produk yang sudah tersimpan bisa diubah nama dan harganya, atau dihapus dari master.</div>
+        <div id="daftarMasterPabrik"><div class="info">Memuat master produk...</div></div>
+      </details>
+
+      <label>Foto</label>
+      <input type="file" id="foto" accept="image/*" capture="environment">
+      <div class="info">Ambil foto langsung dari kamera, lalu bisa dipotong agar pas.</div>
+
+      <div class="crop-area" id="cropArea">
+        <img id="preview">
+        <button class="small-btn" type="button" onclick="pakaiHasilCrop()">✅ Pakai Foto Ini</button>
+      </div>
+
+      <label>Tanggal</label>
+      <input type="date" id="tanggal">
+
+<input type="hidden" id="waktuLaporan" value="Pagi">
+
+      <label>Jenis</label>
+      <div class="jenis-box">
+        <button type="button" id="btnMasuk" class="active" onclick="setJenis('Masuk')">Masuk</button>
+        <button type="button" id="btnSisa" onclick="setJenis('Sisa')">Sisa</button>
+      </div>
+      <input type="hidden" id="jenis" value="Masuk">
+
+      <label>Tempat</label>
+      <div class="jenis-box">
+        <button type="button" id="btnAkhwat" class="active">AKHWAT</button>
+      </div>
+      <input type="hidden" id="tempat" value="Akhwat">
+
+      
+<div id="firebase">
+<h3>Item Laporan Pagi</h3>
+      <span class="badge">Pagi — Masuk Firebase + WhatsApp</span>
+      <div class="info">Contoh: Tahu, Batagor, dan item dari database Firebase. Item ini akan tersimpan ke laporan Firebase.</div>
+      <div id="dynamicItems"></div>
+
+      <div class="row">
+        <select id="slot1"><option value="">-- Pilih item Firebase --</option></select>
+        <input type="number" id="slot1_jumlah" placeholder="0">
+      </div>
+
+      <div class="row">
+        <select id="slot2"><option value="">-- Pilih item Firebase --</option></select>
+        <input type="number" id="slot2_jumlah" placeholder="0">
+      </div>
+
+      <button type="button" class="gray" id="btnBukaMalam" onclick="toggleLaporanMalam()">＋ Tambah Laporan Malam</button>
+
+      <div id="panelLaporanMalam" style="display:none;margin-top:14px;padding:12px;border:1px solid #bfdbfe;border-radius:12px;background:#eff6ff">
+        <h3 style="margin-top:0;border-top:0;padding-top:0">Item Laporan Malam</h3>
+        <span class="badge">Malam — isi terpisah dari laporan Pagi</span>
+        <div class="info">Masukkan jumlah produk untuk laporan malam. Data Pagi tidak akan tertimpa.</div>
+        <div id="dynamicItemsMalam"></div>
+        <div class="row">
+          <select id="slot1Malam"><option value="">-- Pilih item Firebase --</option></select>
+          <input type="number" id="slot1Malam_jumlah" placeholder="0">
+        </div>
+        <div class="row">
+          <select id="slot2Malam"><option value="">-- Pilih item Firebase --</option></select>
+          <input type="number" id="slot2Malam_jumlah" placeholder="0">
+        </div>
+        <button type="button" class="red" onclick="tutupLaporanMalam()">Tutup Bagian Malam</button>
+      </div>
+
+      </div>
+
+<label>Catatan</label>
+      <textarea id="catatan"></textarea>
+
+      <div class="preview" id="previewWA">Hasil laporan WA akan muncul di sini...</div>
+
+      <button class="green" type="button" onclick="buatPreviewWA()">📝 Preview Laporan WA</button>
+<div class="action-bar">
+<button onclick="kirim()">💾 Simpan Firebase + Kirim WA</button>
+</div>
+      <button onclick="location.href='laporan-pabrik.html'">📊 Laporan</button>
+
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+
+<script>
+firebase.initializeApp({
+  databaseURL:"https://maqshof-d5772-default-rtdb.asia-southeast1.firebasedatabase.app"
+});
+const db=firebase.database();
+
+let cropper = null;
+let fotoBase64Final = "";
+let laporanText = "";
+
+let defaultWAOnlyItems = [
+  "Item Lainnya"
+];
+
+let itemKhususFirebase = {
+  mieAyam:["Mie Ayam"],
+  baksoTerangBulan:["Bakso", "Terang Bulan"],
+  esSnack:["Es Teh", "Es Jeruk", "Es Blewah", "Es Coklat", "Jajanan 3000"]
+};
+
+let masterItemMap = {};
+
+function normalNama(v){
+  return String(v || "").toLowerCase().trim();
+}
+
+function kelompokDariNama(nama, kelompokTersimpan=""){
+  let n = normalNama(nama);
+
+  // Nama-nama ini dipaksa masuk kelompok khusus agar tidak jatuh ke Cilok walaupun setting lama pernah salah.
+  if(["mie ayam"].includes(n)) return "Mie Ayam";
+  if(["bakso", "terang bulan"].includes(n)) return "Bakso & Terang Bulan";
+  if(["es blewah", "es coklat", "jus alpukat", "es sari kedelai", "jajanan 3000"].includes(n)){
+    return "Es, Snack & Jajanan 3000";
+  }
+
+  let k = String(kelompokTersimpan || "").trim();
+  if(k === "Cilok & Jajanan") return ""; // kelompok lama dianggap item biasa
+  return k;
+}
+
+function getNamaItemMaster(data){
+  if(typeof data === "string") return data;
+  return data.nama || data.barang || data.name || "";
+}
+
+function getKelompokItemMaster(data, nama){
+  if(typeof data !== "object" || data === null) return kelompokDariNama(nama, "");
+  return kelompokDariNama(nama, data.kelompokLaporan || data.kategori || "");
+}
+
+function setTanggalHariIni(){
+  let d = new Date();
+  let yyyy = d.getFullYear();
+  let mm = String(d.getMonth()+1).padStart(2,"0");
+  let dd = String(d.getDate()).padStart(2,"0");
+  document.getElementById("tanggal").value = yyyy + "-" + mm + "-" + dd;
+}
+
+function formatTanggal(tgl){
+  let d = tgl ? new Date(tgl + "T00:00:00") : new Date();
+  let hari = ["Ahad","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+  let bulan = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+  return `${hari[d.getDay()]}, ${d.getDate()} ${bulan[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+
+function setWaktu(v){
+document.getElementById('waktuLaporan').value=v;
+btnPagi.classList.remove('active');btnMalam.classList.remove('active');
+(v==='Pagi'?btnPagi:btnMalam).classList.add('active');
+}
+function setTempat(v){
+  document.getElementById('tempat').value = v;
+  const btnIkhwan = document.getElementById('btnIkhwan');
+  const btnAkhwat = document.getElementById('btnAkhwat');
+  if(btnIkhwan) btnIkhwan.classList.toggle('active', v === 'Ikhwan');
+  if(btnAkhwat) btnAkhwat.classList.toggle('active', v === 'Akhwat');
+}
+
+function setJenis(jenis){
+  document.getElementById("jenis").value = jenis;
+  document.getElementById("btnMasuk").classList.remove("active");
+  document.getElementById("btnSisa").classList.remove("active");
+  if(jenis === "Masuk") document.getElementById("btnMasuk").classList.add("active");
+  else document.getElementById("btnSisa").classList.add("active");
+}
+
+document.getElementById("foto").addEventListener("change", function(){
+  let file = this.files[0];
+  if(!file) return;
+
+  let reader = new FileReader();
+  reader.onload = function(e){
+    let preview = document.getElementById("preview");
+    preview.src = e.target.result;
+    document.getElementById("cropArea").style.display = "block";
+
+    if(cropper) cropper.destroy();
+
+    cropper = new Cropper(preview, {
+      aspectRatio: NaN,
+      viewMode: 1,
+      autoCropArea: 1,
+      background: false
+    });
+  };
+  reader.readAsDataURL(file);
+});
+
+function pakaiHasilCrop(){
+  if(!cropper) return;
+  let canvas = cropper.getCroppedCanvas({width:600,imageSmoothingQuality:"high"});
+  fotoBase64Final = canvas.toDataURL("image/jpeg", 0.6);
+  let preview = document.getElementById("preview");
+  preview.src = fotoBase64Final;
+  cropper.destroy();
+  cropper = null;
+  alert("Foto siap digunakan");
+}
+
+function tambahMasterPabrik(){
+  const namaEl=document.getElementById("namaMasterPabrik");
+  const hargaEl=document.getElementById("hargaMasterPabrik");
+  const nama=(namaEl.value||"").trim();
+  const harga=Number(hargaEl.value||0);
+  if(!nama){alert("Nama produk harus diisi.");return;}
+  const duplikat=Object.keys(masterItemMap||{}).some(k=>k===normalNama(nama));
+  if(duplikat){alert("Produk tersebut sudah ada di master pabrik.");return;}
+  db.ref("items_pabrik").push({nama:nama,harga:harga,urutan:Date.now()})
+    .then(()=>{namaEl.value="";hargaEl.value="";alert("Produk berhasil ditambahkan ke master pabrik.");loadItems();})
+    .catch(err=>alert("Gagal menambahkan produk: "+err.message));
+}
+
+function renderMasterPabrik(){
+  const box=document.getElementById("daftarMasterPabrik");
+  if(!box) return;
+
+  const daftar=Object.values(masterItemMap || {})
+    .sort((a,b)=>a.urutan-b.urutan);
+
+  box.innerHTML="";
+  if(daftar.length===0){
+    box.innerHTML='<div class="info">Belum ada produk di master.</div>';
+    return;
+  }
+
+  daftar.forEach(item=>{
+    const row=document.createElement("div");
+    row.className="master-produk-row";
+
+    const fields=document.createElement("div");
+    fields.className="master-produk-fields";
+
+    const nama=document.createElement("input");
+    nama.type="text";
+    nama.value=item.nama;
+    nama.id="editNamaMaster_"+item.key;
+    nama.placeholder="Nama produk";
+
+    const harga=document.createElement("input");
+    harga.type="number";
+    harga.min="0";
+    harga.value=item.harga || 0;
+    harga.id="editHargaMaster_"+item.key;
+    harga.placeholder="Harga";
+
+    fields.appendChild(nama);
+    fields.appendChild(harga);
+
+    const actions=document.createElement("div");
+    actions.className="master-produk-actions";
+
+    const simpan=document.createElement("button");
+    simpan.type="button";
+    simpan.className="green";
+    simpan.textContent="Simpan Perubahan";
+    simpan.addEventListener("click",()=>simpanEditMasterPabrik(item.key));
+
+    const hapus=document.createElement("button");
+    hapus.type="button";
+    hapus.className="hapus-master";
+    hapus.textContent="Hapus";
+    hapus.addEventListener("click",()=>hapusMasterPabrik(item.key,item.nama));
+
+    actions.appendChild(simpan);
+    actions.appendChild(hapus);
+    row.appendChild(fields);
+    row.appendChild(actions);
+    box.appendChild(row);
+  });
+}
+
+function simpanEditMasterPabrik(key){
+  const namaEl=document.getElementById("editNamaMaster_"+key);
+  const hargaEl=document.getElementById("editHargaMaster_"+key);
+  if(!namaEl || !hargaEl) return;
+
+  const nama=namaEl.value.trim();
+  const harga=Number(hargaEl.value || 0);
+  if(!nama){
+    alert("Nama produk tidak boleh kosong.");
+    return;
+  }
+  if(!Number.isFinite(harga) || harga<0){
+    alert("Harga produk tidak valid.");
+    return;
+  }
+
+  const duplikat=Object.values(masterItemMap || {}).some(item=>
+    item.key!==key && normalNama(item.nama)===normalNama(nama)
+  );
+  if(duplikat){
+    alert("Nama produk tersebut sudah digunakan produk lain.");
+    return;
+  }
+
+  db.ref("items_pabrik/"+key).update({nama:nama,harga:harga})
+    .then(()=>{
+      alert("Master produk berhasil diperbarui.");
+      loadItems();
+    })
+    .catch(err=>alert("Gagal memperbarui produk: "+err.message));
+}
+
+function hapusMasterPabrik(key,nama){
+  if(!confirm('Hapus "'+nama+'" dari master produk? Data laporan yang sudah tersimpan tidak ikut dihapus.')) return;
+
+  db.ref("items_pabrik/"+key).remove()
+    .then(()=>{
+      alert("Produk berhasil dihapus dari master.");
+      loadItems();
+    })
+    .catch(err=>alert("Gagal menghapus produk: "+err.message));
+}
+
+async function loadItems(){
+  const container=document.getElementById("dynamicItems");
+  if(container) container.innerHTML='<div class="info">Memuat item Firebase...</div>';
+
+  try{
+    const snap=await db.ref("items_pabrik").once("value");
+    const dataItems=[];
+    masterItemMap={};
+
+    snap.forEach(c=>{
+      const data=c.val() || {};
+      const nama=String(getNamaItemMaster(data) || "").trim();
+      if(!nama) return;
+
+      const urutan=(typeof data==="object" && data!==null)
+        ? Number(data.urutan || 9999) : 9999;
+      const kelompok=getKelompokItemMaster(data,nama);
+      const harga=(typeof data==="object" && data!==null)
+        ? Number(data.harga || 0) : 0;
+
+      // Simpan berdasarkan nama normal untuk pemeriksaan duplikat/WA-only.
+      masterItemMap[normalNama(nama)]={
+        key:c.key,nama:nama,harga:harga,urutan:urutan,kelompok:kelompok
+      };
+
+      // Semua produk master ditampilkan. Jangan sembunyikan produk hanya
+      // karena memiliki kategori/kelompok yang tersimpan di Firebase.
+      dataItems.push({key:c.key,nama:nama,urutan:urutan});
+    });
+
+    dataItems.sort((a,b)=>a.urutan-b.urutan || a.nama.localeCompare(b.nama,"id"));
+
+    renderMasterPabrik();
+
+    if(container){
+      container.innerHTML="";
+      dataItems.forEach(item=>{
+        const div=document.createElement("div");
+        div.className="row";
+        div.setAttribute("data-key",item.key);
+        div.setAttribute("data-nama",item.nama);
+
+        const handle=document.createElement("span");
+        handle.className="drag-handle";
+        handle.textContent="☰";
+
+        const name=document.createElement("span");
+        name.className="item-name";
+        name.textContent=item.nama;
+
+        const qty=document.createElement("input");
+        qty.type="number";
+        qty.min="0";
+        qty.placeholder="0";
+        qty.dataset.nama=item.nama;
+
+        div.append(handle,name,qty);
+        container.appendChild(div);
+      });
+      aktifkanGeserItem();
+      renderItemsMalam(dataItems);
+    }
+
+    // Dropdown selalu dibangun dari seluruh data master terbaru.
+    loadDropdownItems();
+
+    // Fungsi tambahan hanya dijalankan jika elemen terkait memang tersedia.
+    renderItemKhususFirebase();
+    renderWAOnlyItems();
+    renderSettingWAOnly();
+  }catch(err){
+    console.error("Gagal memuat master produk pabrik:",err);
+    if(container){
+      container.innerHTML='<div class="info" style="color:#dc2626">Gagal memuat produk. Periksa koneksi internet lalu muat ulang halaman.</div>';
+    }
+    const box=document.getElementById("daftarMasterPabrik");
+    if(box) box.innerHTML='<div class="info" style="color:#dc2626">Master produk gagal dimuat.</div>';
+  }
+}
+
+function renderItemsMalam(dataItems){
+  const container=document.getElementById("dynamicItemsMalam");
+  if(!container) return;
+  container.innerHTML="";
+  (dataItems || []).forEach(item=>{
+    const div=document.createElement("div");
+    div.className="row";
+    div.setAttribute("data-key",item.key);
+    div.setAttribute("data-nama",item.nama);
+
+    const name=document.createElement("span");
+    name.className="item-name";
+    name.textContent=item.nama;
+
+    const qty=document.createElement("input");
+    qty.type="number";
+    qty.min="0";
+    qty.placeholder="0";
+    qty.dataset.nama=item.nama;
+    qty.className="jumlahProdukMalam";
+
+    div.append(name,qty);
+    container.appendChild(div);
+  });
+}
+
+function toggleLaporanMalam(){
+  const panel=document.getElementById("panelLaporanMalam");
+  const button=document.getElementById("btnBukaMalam");
+  if(!panel || !button) return;
+  panel.style.display="block";
+  button.style.display="none";
+}
+
+function tutupLaporanMalam(){
+  const panel=document.getElementById("panelLaporanMalam");
+  const button=document.getElementById("btnBukaMalam");
+  if(!panel || !button) return;
+  panel.style.display="none";
+  button.style.display="block";
+}
+
+function renderMaklorItems(){
+ let box=document.getElementById("dynamicMaklor");
+ if(!box) return;
+ box.innerHTML="";
+ ["Maklor","Brownies Kukus","Corndog","Dimsum"].forEach(n=>{
+   let div=document.createElement("div");
+   div.className="row";
+   div.innerHTML=`<span class="item-name">${n}</span>
+   <input type="number" class="jumlahMaklor" data-nama="${n}" placeholder="0">`;
+   box.appendChild(div);
+ });
+}
+
+function aktifkanGeserItem(){
+  new Sortable(document.getElementById("dynamicItems"), {
+    animation:150,
+    handle:".drag-handle",
+    onEnd:simpanUrutanItem
+  });
+}
+
+function simpanUrutanItem(){
+  let rows = document.querySelectorAll("#dynamicItems .row");
+  rows.forEach((row,index)=>{
+    let key = row.getAttribute("data-key");
+    if(key) db.ref("items_pabrik/" + key + "/urutan").set(index + 1);
+  });
+}
+
+function loadDropdownItems(){
+  const selects=[
+    document.getElementById("slot1"),
+    document.getElementById("slot2"),
+    document.getElementById("slot1Malam"),
+    document.getElementById("slot2Malam")
+  ].filter(Boolean);
+
+  const previousValues=selects.map(select=>select.value);
+  const daftar=Object.values(masterItemMap || {})
+    .filter(item=>item && String(item.nama || "").trim())
+    .sort((a,b)=>a.urutan-b.urutan || a.nama.localeCompare(b.nama,"id"));
+
+  selects.forEach((select,index)=>{
+    select.innerHTML='<option value="">-- Pilih item Firebase --</option>';
+    daftar.forEach(item=>{
+      const opt=document.createElement("option");
+      opt.value=item.nama;
+      opt.textContent=item.nama;
+      select.appendChild(opt);
+    });
+    const previous=previousValues[index];
+    if(previous && daftar.some(item=>item.nama===previous)) select.value=previous;
+  });
+}
+
+function itemSudahMasukFirebaseAtauKelompok(nama){
+  let n = normalNama(nama);
+
+  // Kalau nama ini ada di master Firebase, jangan tampil di WA-only.
+  // Termasuk Mie Ayam, Bakso, Terang Bulan, Es Teh, dll yang sudah masuk kelompok.
+  if(masterItemMap[n]) return true;
+
+  // Pengaman jika item khusus belum terbaca dari master tapi namanya termasuk kelompok khusus.
+  let kelompok = kelompokDariNama(nama, "");
+  return !!kelompok;
+}
+
+function bersihkanWAOnlyDariItemFirebase(items){
+  let hasil = [];
+  let sudah = new Set();
+
+  (items || []).forEach(item=>{
+    let nama = String(item || "").trim();
+    if(!nama) return;
+    let key = normalNama(nama);
+    if(sudah.has(key)) return;
+
+    // Jangan tampilkan item yang sudah masuk Firebase/kelompok agar tidak dobel di WA.
+    if(itemSudahMasukFirebaseAtauKelompok(nama)) return;
+
+    sudah.add(key);
+    hasil.push(nama);
+  });
+
+  if(hasil.length === 0) hasil = [...defaultWAOnlyItems];
+  return hasil;
+}
+
+function getWAOnlyItems(){
+  let items = defaultWAOnlyItems;
+  let data = localStorage.getItem("items_lapor_jajan_pabrik_wa_only");
+
+  if(data){
+    try{ items = JSON.parse(data); }catch(e){ items = defaultWAOnlyItems; }
+  }
+
+  items = bersihkanWAOnlyDariItemFirebase(items);
+  localStorage.setItem("items_lapor_jajan_pabrik_wa_only", JSON.stringify(items));
+  return items;
+}
+
+function saveWAOnlyItems(items){
+  localStorage.setItem("items_lapor_jajan_pabrik_wa_only", JSON.stringify(bersihkanWAOnlyDariItemFirebase(items)));
+}
+
+function ambilNilaiWAOnlySekarang(){
+  let data = {};
+
+  document.querySelectorAll(".jumlahWAOnly").forEach(el=>{
+    data[el.dataset.waonly] = el.value;
+  });
+
+  return data;
+}
+
+function renderItemKhususFirebase(){
+  let grup = {
+    "Mie Ayam":[],
+    "Bakso & Terang Bulan":[],
+    "Es, Snack & Jajanan 3000":[]
+  };
+
+  Object.values(masterItemMap).forEach(item=>{
+    if(grup[item.kelompok]) grup[item.kelompok].push(item.nama);
+  });
+
+  // Fallback supaya form tetap muncul walaupun item belum ada di master setting.
+  itemKhususFirebase.mieAyam.forEach(n=>{ if(!grup["Mie Ayam"].some(x=>normalNama(x)===normalNama(n))) grup["Mie Ayam"].push(n); });
+  itemKhususFirebase.baksoTerangBulan.forEach(n=>{ if(!grup["Bakso & Terang Bulan"].some(x=>normalNama(x)===normalNama(n))) grup["Bakso & Terang Bulan"].push(n); });
+  itemKhususFirebase.esSnack.forEach(n=>{ if(!grup["Es, Snack & Jajanan 3000"].some(x=>normalNama(x)===normalNama(n))) grup["Es, Snack & Jajanan 3000"].push(n); });
+
+  renderKelompokKhusus("kategoriMieAyam", grup["Mie Ayam"], "Mie Ayam");
+  renderKelompokKhusus("kategoriBaksoTerangBulan", grup["Bakso & Terang Bulan"], "Bakso & Terang Bulan");
+  renderKelompokKhusus("kategoriEsSnack", grup["Es, Snack & Jajanan 3000"], "Es, Snack & Jajanan 3000");
+}
+
+function renderKelompokKhusus(targetId, items, kategori){
+  let box = document.getElementById(targetId);
+  if(!box) return;
+  box.innerHTML = "";
+
+  items.forEach(nama=>{
+    let div = document.createElement("div");
+    div.className = "row";
+    div.innerHTML = `
+      <span class="item-name">${nama}</span>
+      <input type="number" min="0" placeholder="0" class="jumlahKhususFirebase" data-nama="${nama}" data-kategori="${kategori}">
+    `;
+    box.appendChild(div);
+  });
+}
+
+function ambilItemsKhususFirebase(){
+  let items=[];
+
+  document.querySelectorAll(".jumlahKhususFirebase").forEach(input=>{
+    let jumlah = input.value;
+    if(jumlah && Number(jumlah) !== 0){
+      items.push({
+        barang:input.dataset.nama,
+        jumlah:Number(jumlah),
+        kategori:input.dataset.kategori
+      });
+    }
+  });
+
+  return items;
+}
+
+function renderWAOnlyItems(){
+
+  let nilaiLama = ambilNilaiWAOnlySekarang();
+
+  let box = document.getElementById("waOnlyItemsBox");
+  if(!box) return;
+  box.innerHTML = "";
+
+  getWAOnlyItems().forEach(item=>{
+
+    let div = document.createElement("div");
+    div.className = "wa-item";
+
+    div.innerHTML = `
+      <div class="wa-item-row">
+        <b>${item}</b>
+        <input
+          type="number"
+          min="0"
+          placeholder="0"
+          value="${nilaiLama[item] || ''}"
+          data-waonly="${item}"
+          class="jumlahWAOnly">
+      </div>
+    `;
+
+    box.appendChild(div);
+  });
+}
+
+function renderSettingWAOnly(){
+  let box = document.getElementById("settingWAOnlyBox");
+  if(!box) return;
+  box.innerHTML = "";
+  getWAOnlyItems().forEach((item,index)=>{
+    let div = document.createElement("div");
+    div.className = "setting-row";
+    div.innerHTML = `
+      <input value="${item}" onchange="editItemWAOnly(${index}, this.value)">
+      <button class="red" type="button" onclick="hapusItemWAOnly(${index})">×</button>
+    `;
+    box.appendChild(div);
+  });
+}
+
+function toggleSettingWAOnly(){
+  let box = document.getElementById("settingWAOnly");
+  box.style.display = box.style.display === "none" ? "block" : "none";
+}
+
+function tambahItemWAOnly(){
+  let input = document.getElementById("itemWAOnlyBaru");
+  let nama = input.value.trim();
+  if(!nama){alert("Isi nama item dulu");return}
+  if(itemSudahMasukFirebaseAtauKelompok(nama)){
+    alert("Item ini sudah masuk Firebase/kelompok, jadi tidak perlu dimasukkan ke WA-only agar tidak dobel.");
+    return;
+  }
+  let items = getWAOnlyItems();
+  items.push(nama);
+  saveWAOnlyItems(items);
+  input.value = "";
+  renderWAOnlyItems();
+  renderSettingWAOnly();
+}
+
+function editItemWAOnly(index,value){
+  let items = getWAOnlyItems();
+  items[index] = value.trim();
+  saveWAOnlyItems(items.filter(Boolean));
+  renderWAOnlyItems();
+  renderSettingWAOnly();
+}
+
+function hapusItemWAOnly(index){
+  let items = getWAOnlyItems();
+  items.splice(index,1);
+  saveWAOnlyItems(items);
+  renderWAOnlyItems();
+  renderSettingWAOnly();
+}
+
+function resetItemWAOnly(){
+  if(!confirm("Reset item tambahan WA ke daftar awal?")) return;
+  localStorage.removeItem("items_lapor_jajan_pabrik_wa_only");
+  renderWAOnlyItems();
+  renderSettingWAOnly();
+}
+
+function ambilItemsFirebase(waktu="Pagi"){
+  let items=[];
+  const malam=waktu==="Malam";
+  const listSelector=malam ? "#dynamicItemsMalam input" : "#dynamicItems input";
+
+  document.querySelectorAll(listSelector).forEach(input=>{
+    let val=input.value;
+    if(val && Number(val) !== 0){
+      items.push({barang:input.dataset.nama,jumlah:Number(val)});
+    }
+  });
+
+  function tambahSlot(idBarang,idJumlah){
+    const barangEl=document.getElementById(idBarang);
+    const jumlahEl=document.getElementById(idJumlah);
+    if(!barangEl || !jumlahEl) return;
+    let barang=barangEl.value;
+    let jumlah=jumlahEl.value;
+    if(barang && jumlah && Number(jumlah) !== 0){
+      items.push({barang:barang,jumlah:Number(jumlah)});
+    }
+  }
+
+  if(malam){
+    tambahSlot("slot1Malam","slot1Malam_jumlah");
+    tambahSlot("slot2Malam","slot2Malam_jumlah");
+  }else{
+    tambahSlot("slot1","slot1_jumlah");
+    tambahSlot("slot2","slot2_jumlah");
+  }
+  return items;
+}
+
+
+function ambilItemsMaklor(){
+  let items=[];
+  document.querySelectorAll('.jumlahMaklor').forEach(input=>{
+    let jumlah=input.value;
+    if(jumlah && Number(jumlah)!==0){
+      items.push({barang:input.dataset.nama,jumlah:Number(jumlah)});
+    }
+  });
+  return items;
+}
+
+function ambilItemsWAOnly(){
+  let items=[];
+  document.querySelectorAll(".jumlahWAOnly").forEach(input=>{
+    let jumlah = input.value;
+    let nama = input.getAttribute("data-waonly");
+    if(jumlah && Number(jumlah) > 0){
+      items.push({barang:nama,jumlah:Number(jumlah),waOnly:true});
+    }
+  });
+  return items;
+}
+
+function buatTeksWA(itemsFirebase, itemsWAOnly, waktu="Pagi"){
+  const tempat = document.getElementById("tempat").value;
+  const tanggal = document.getElementById("tanggal").value;
+  const jenis = document.getElementById("jenis").value;
+  const catatan = document.getElementById("catatan").value.trim();
+
+  const semuaItems = [...(itemsFirebase || []), ...(itemsWAOnly || [])];
+  const baris = [
+    "Maqshof " + tempat,
+    formatTanggal(tanggal) + " - " + waktu,
+    "",
+    jenis + " :",
+    ""
+  ];
+
+  semuaItems.forEach(item => {
+    baris.push(item.barang + " " + item.jumlah);
+  });
+
+  if(catatan){
+    baris.push("");
+    baris.push("Catatan: " + catatan);
+  }
+
+  return baris.join("\n");
+}
+
+function buatPreviewWA(){
+  const pagi = ambilItemsFirebase("Pagi");
+  const malamAktif = document.getElementById("panelLaporanMalam").style.display !== "none";
+  const malam = malamAktif ? ambilItemsFirebase("Malam") : [];
+  const itemsWAOnly = ambilItemsWAOnly();
+
+  const bagian = [];
+  if(pagi.length > 0 || (!malamAktif && itemsWAOnly.length > 0)){
+    bagian.push(buatTeksWA(pagi, malamAktif ? [] : itemsWAOnly, "Pagi"));
+  }
+  if(malamAktif && (malam.length > 0 || itemsWAOnly.length > 0)){
+    bagian.push(buatTeksWA(malam, itemsWAOnly, "Malam"));
+  }
+
+  if(bagian.length === 0){
+    document.getElementById("previewWA").innerText = "Isi minimal satu item untuk laporan Pagi atau Malam.";
+    return;
+  }
+
+  laporanText = bagian.join("\n\n");
+  document.getElementById("previewWA").innerText = laporanText;
+}
+
+async function kirim(){
+  const tempat=document.getElementById("tempat").value;
+  const tanggal=document.getElementById("tanggal").value;
+  const jenis=document.getElementById("jenis").value;
+  const catatan=document.getElementById("catatan").value;
+  const pagi=ambilItemsFirebase("Pagi");
+  const malamAktif=document.getElementById("panelLaporanMalam").style.display!=="none";
+  const malam=malamAktif ? ambilItemsFirebase("Malam") : [];
+  const itemsWAOnly=ambilItemsWAOnly();
+
+  if(pagi.length===0 && malam.length===0 && itemsWAOnly.length===0){
+    alert("Isi minimal satu item untuk laporan Pagi atau Malam dulu.");
+    return;
+  }
+
+  let fotoBase64=fotoBase64Final;
+  if(!fotoBase64){
+    let f=document.getElementById("foto").files[0];
+    if(f) fotoBase64=await kompresGambar(f);
+  }
+
+  const laporan=[];
+  if(pagi.length>0){
+    laporan.push({waktuLaporan:"Pagi",items:pagi});
+  }
+  if(malam.length>0){
+    laporan.push({waktuLaporan:"Malam",items:malam});
+  }
+
+  for(const bagian of laporan){
+    const dataFirebase={
+      waktu:new Date().toISOString(),
+      waktuLaporan:bagian.waktuLaporan,
+      tanggal: tanggal,
+      tempat: tempat,
+      jenis: jenis,
+      items: bagian.items,
+      catatan: catatan,
+      foto: fotoBase64
+    };
+    await db.ref("jajan_pabrik").push(dataFirebase);
+  }
+
+  const bagianWA=[];
+  if(pagi.length>0 || (laporan.length===0 && itemsWAOnly.length>0)){
+    bagianWA.push(buatTeksWA(pagi, laporan.length===0 ? itemsWAOnly : [], "Pagi"));
+  }
+  if(malam.length>0){
+    bagianWA.push(buatTeksWA(malam, itemsWAOnly, "Malam"));
+  }
+  if(bagianWA.length===0 && itemsWAOnly.length>0){
+    bagianWA.push(buatTeksWA([],itemsWAOnly,malamAktif ? "Malam" : "Pagi"));
+  }
+
+  laporanText=bagianWA.join("\n\n");
+  document.getElementById("previewWA").innerText=laporanText;
+
+  if(navigator.share){
+    try{
+      let shareData={title:"Laporan Produk Mas Fahmi",text:laporanText};
+      if(fotoBase64){
+        let fileFoto=dataURLtoFile(fotoBase64,"foto-jajan-pabrik.jpg");
+        if(navigator.canShare && navigator.canShare({files:[fileFoto]})){
+          shareData.files=[fileFoto];
+        }
+      }
+      await navigator.share(shareData);
+    }catch(err){
+      console.log("Share dibatalkan",err);
+    }
+  }else{
+    window.open(`https://wa.me/?text=${encodeURIComponent(laporanText)}`,"_blank");
+  }
+
+  alert("Laporan berhasil disimpan dan teks WhatsApp dibuat.");
+  location.reload();
+}
+
+function kompresGambar(file){
+  return new Promise(resolve=>{
+    let reader=new FileReader();
+    reader.onload=e=>{
+      let img=new Image();
+      img.src=e.target.result;
+      img.onload=()=>{
+        let canvas=document.createElement("canvas");
+        let scale=400/img.width;
+        canvas.width=400;
+        canvas.height=img.height*scale;
+        let ctx=canvas.getContext("2d");
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        resolve(canvas.toDataURL("image/jpeg",0.5));
+      };
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function dataURLtoFile(dataurl, filename) {
+  let arr = dataurl.split(',');
+  let mime = arr[0].match(/:(.*?);/)[1];
+  let bstr = atob(arr[1]);
+  let n = bstr.length;
+  let u8arr = new Uint8Array(n);
+  while(n--) u8arr[n] = bstr.charCodeAt(n);
+  return new File([u8arr], filename, { type: mime });
+}
+
+function showTab(tab,event){
+  document.querySelectorAll(".tab-btn").forEach(btn=>btn.classList.remove("active"));
+  event.target.classList.add("active");
+}
+
+
+function showSection(id,el){
+ document.querySelectorAll('.tab-pane').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.subtab').forEach(x=>x.classList.remove('active'));
+ el.classList.add('active');
+}
+
+window.onload=function(){
+  setTanggalHariIni();
+  loadItems();
+  renderWAOnlyItems();
+  renderSettingWAOnly();
+};
+
+</script>
+</body>
+</html>
